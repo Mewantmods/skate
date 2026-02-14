@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreetFlow Skate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ui-shell">
+    <header>
+      <h1>StreetFlow Skate</h1>
+      <p>2D side-view skate sandbox with trick sequences, detailed maps, and full skin customization.</p>
+    </header>
+
+    <section class="controls-grid">
+      <label>Map
+        <select id="mapSelect"></select>
+      </label>
+      <label>Board Skin
+        <select id="boardSkinSelect"></select>
+      </label>
+      <label>Rider Skin
+        <select id="riderSkinSelect"></select>
+      </label>
+      <label>Wheel Color
+        <input id="wheelColor" type="color" value="#f7f7f7" />
+      </label>
+      <button id="resetRun">Reset Run</button>
+    </section>
+
+    <section class="legend">
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Move:</strong> ← →</li>
+        <li><strong>Pump/Crouch:</strong> ↓ (hold) / <strong>Jump:</strong> release ↓</li>
+        <li><strong>Spin:</strong> A (left) / D (right) while airborne</li>
+        <li><strong>Grind Lock:</strong> G near rails/edges</li>
+        <li><strong>Manual/Nose Manual:</strong> M / N on ground</li>
+        <li><strong>Flow Trick System:</strong> Enter 3-key sequences while airborne using <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>I</kbd> with timing to trigger unique tricks.</li>
+      </ul>
+    </section>
+
+    <div id="hud">
+      <div>Score: <span id="score">0</span></div>
+      <div>Combo: <span id="combo">x1</span></div>
+      <div>State: <span id="state">Cruising</span></div>
+      <div>Last Trick: <span id="lastTrick">None</span></div>
+      <div>Flow Chain: <span id="flow">---</span></div>
+    </div>
+
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
